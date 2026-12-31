@@ -1,4 +1,5 @@
 using System;
+using AltShift.Exodus.GameStates;
 using AltShift.Exodus.VIP;
 using AltShift.Maths.Randomization;
 using HarmonyLib;
@@ -83,9 +84,10 @@ namespace BsgCustomCharacters
         }
     }
 
-    [HarmonyPatch(typeof(VIPState), nameof(VIPState.Kill))]
-    internal static class FallenCrewPatch
+    /// <summary>Recruits that were only offered do not pass here, so they stay available.</summary>
+    [HarmonyPatch(typeof(RunState), nameof(RunState.AddVIP))]
+    internal static class JoinedCrewPatch
     {
-        private static void Prefix(VIPState __instance) => Casting.MarkFallen(__instance);
+        private static void Postfix(RunState __instance, VIPState _state) => Casting.MarkJoined(__instance, _state);
     }
 }

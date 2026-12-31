@@ -1,10 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
+using AltShift.Collections;
 using AltShift.Exodus.Config;
 using AltShift.Exodus.GameStates;
 using AltShift.Exodus.Shops;
+using AltShift.Exodus.Tools;
 using AltShift.Exodus.VIP;
 using UnityEngine;
 
@@ -13,8 +14,11 @@ namespace BsgCustomCharacters
     /// <summary>Decides which custom character a newly generated crew member becomes.</summary>
     internal static class Casting
     {
-        private static readonly ConditionalWeakTable<RunState, HashSet<string>> fallen =
-            new ConditionalWeakTable<RunState, HashSet<string>>();
+        /// <summary>
+        /// Prefix of the run variables that remember everyone who ever joined the crew, so nobody returns after
+        /// dying or leaving. The game saves these variables and ignores unknown ones, also without this mod.
+        /// </summary>
+        private const string JoinedPrefix = "bsgcustomcharacters/";
 
         // New recruits only show up in the crew or shop lists after they were created, so remember this frame's picks.
         private static readonly HashSet<string> castThisFrame = new HashSet<string>();
@@ -54,12 +58,12 @@ namespace BsgCustomCharacters
             return character.AllowedOccupations & PossibleOccupations(vip);
         }
 
-        public static void MarkFallen(VIPState vip)
+        public static void MarkJoined(RunState run, VIPState vip)
         {
-            CustomCharacter character = CharacterLibrary.Find(vip.PortraitState);
-            if (character != null && RunState.Current != null)
+            CustomCharacter character = CharacterLibrary.Find(vip?.PortraitState);
+            if (character != null)
             {
-                fallen.GetOrCreateValue(RunState.Current).Add(character.Id);
+                run.contextVariables.ModifyVariable(VariableModifierOperator.Set, JoinedPrefix + character.Id, true);
             }
         }
 
@@ -85,9 +89,12 @@ namespace BsgCustomCharacters
                 return taken;
             }
 
-            if (fallen.TryGetValue(run, out HashSet<string> dead))
+            foreach (KeyValuePair<string, SerializableUnion> variable in run.contextVariables)
             {
-                taken.UnionWith(dead);
+                if (variable.Key.StartsWith(JoinedPrefix, StringComparison.Ordinal) && variable.Value.BoolValue)
+                {
+                    taken.Add(variable.Key.Substring(JoinedPrefix.Length));
+                }
             }
             if (run.VIPStateList != null)
             {

@@ -21,6 +21,15 @@ namespace BsgCustomCharacters
             VipOccupation.Officer, VipOccupation.Pilot, VipOccupation.Scientist, VipOccupation.Spy,
         };
 
+        /// <summary>The main roles and the only occupation the game allows for each.</summary>
+        private static readonly Dictionary<string, VipOccupation> mainRoles =
+            new Dictionary<string, VipOccupation>(StringComparer.OrdinalIgnoreCase)
+            {
+                ["XO"] = VipOccupation.Officer,
+                ["CAG"] = VipOccupation.Pilot,
+                ["ChiefTech"] = VipOccupation.Engineer,
+            };
+
         private readonly string folder;
         private readonly Dictionary<string, Sprite> sprites = new Dictionary<string, Sprite>();
         private readonly Dictionary<string, Sprite> miniatures = new Dictionary<string, Sprite>();
@@ -94,6 +103,7 @@ namespace BsgCustomCharacters
             {
                 throw new FormatException("none of the listed occupations has images");
             }
+            character.CheckRoles();
             return character;
         }
 
@@ -112,6 +122,22 @@ namespace BsgCustomCharacters
                 miniatures[outfit] = miniature;
             }
             return miniature;
+        }
+
+        /// <summary>Such a character would otherwise just never appear.</summary>
+        private void CheckRoles()
+        {
+            foreach (string role in Roles)
+            {
+                if (role == null || !mainRoles.TryGetValue(role, out VipOccupation occupation))
+                {
+                    Plugin.Log.LogWarning($"{Id}: unknown role '{role}' never matches, use {string.Join(", ", mainRoles.Keys)}.");
+                }
+                else if ((AllowedOccupations & occupation) == 0)
+                {
+                    Plugin.Log.LogWarning($"{Id}: will never be cast as {role}, which needs images or an entry for {occupation}.");
+                }
+            }
         }
 
         private void FindOutfits()
