@@ -13,7 +13,7 @@ No code needed. A character is a folder with a picture and a small text file.
 > [!NOTE]
 > Unofficial fan mod, not affiliated with or endorsed by the developers or rights holders.
 
-**[⬇️ Download the latest version](https://github.com/BrooklynBanana/bsg-custom-characters/releases/latest)**
+**⬇️ Download the latest version:** [GitHub](https://github.com/BrooklynBanana/bsg-custom-characters/releases/latest) or [Nexus Mods](https://www.nexusmods.com/battlestargalacticascatteredhopes/mods/7)
 
 ![Two custom characters talking to each other in the game](docs/images/dialogue.jpg)
 

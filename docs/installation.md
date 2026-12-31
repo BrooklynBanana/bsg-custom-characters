@@ -86,7 +86,7 @@ The official instructions are in the [BepInEx installation guide](https://docs.b
 
 ## 3. Install the mod
 
-Go to the [latest release](https://github.com/BrooklynBanana/bsg-custom-characters/releases/latest) and pick one of the two downloads under **Assets**:
+Go to the [latest release](https://github.com/BrooklynBanana/bsg-custom-characters/releases/latest) and pick one of the two downloads under **Assets**. You can also get both from the **Files** tab on [Nexus Mods](https://www.nexusmods.com/battlestargalacticascatteredhopes/mods/7).
 
 | File | Contents | Size |
 |---|---|---|
