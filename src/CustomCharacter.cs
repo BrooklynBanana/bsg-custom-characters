@@ -30,6 +30,12 @@ namespace BsgCustomCharacters
                 ["ChiefTech"] = VipOccupation.Engineer,
             };
 
+        /// <summary>The skin tones the game has crew figures for. With any other it picks a random figure of any pronoun.</summary>
+        private static readonly VipSkinTone[] crewSkinTones =
+        {
+            VipSkinTone.Fair, VipSkinTone.Medium, VipSkinTone.Tan, VipSkinTone.Brown, VipSkinTone.Black,
+        };
+
         private readonly string folder;
         private readonly Dictionary<string, Sprite> sprites = new Dictionary<string, Sprite>();
         private readonly Dictionary<string, Sprite> miniatures = new Dictionary<string, Sprite>();
@@ -104,6 +110,7 @@ namespace BsgCustomCharacters
                 throw new FormatException("none of the listed occupations has images");
             }
             character.CheckRoles();
+            character.CheckSkinTone();
             return character;
         }
 
@@ -137,6 +144,15 @@ namespace BsgCustomCharacters
                 {
                     Plugin.Log.LogWarning($"{Id}: will never be cast as {role}, which needs images or an entry for {occupation}.");
                 }
+            }
+        }
+
+        private void CheckSkinTone()
+        {
+            if (SkinTone != VipSkinTone.Undefined && !crewSkinTones.Contains(SkinTone))
+            {
+                Plugin.Log.LogWarning($"{Id}: the game has no figures for skinTone '{SkinTone}', ignored. Use {string.Join(", ", crewSkinTones)}.");
+                SkinTone = VipSkinTone.Undefined;
             }
         }
 
