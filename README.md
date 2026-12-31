@@ -122,6 +122,16 @@ dotnet build src -c Release
 
 This also copies the DLL into the game. Details: [Build from source](docs/installation.md#build-from-source).
 
+## ⚠️ Disclaimer
+
+Use this mod at your own risk. It is provided as is, without any warranty. To the extent permitted by law, the author is not liable for damaged or lost saves, crashes or any other damage caused by using it. The [license](LICENSE) has the full terms.
+
+Back up your saves before you install or update mods. They are in this folder:
+
+```
+%USERPROFILE%\AppData\LocalLow\Alt Shift\Battlestar Galactica Scattered Hopes\Saves
+```
+
 ## 📄 License
 
 - **Code and documentation:** [MIT License](LICENSE).
