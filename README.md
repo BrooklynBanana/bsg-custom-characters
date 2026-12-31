@@ -4,7 +4,7 @@
 ![BepInEx](https://img.shields.io/badge/BepInEx-5_x64-orange)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-**Put your own people on the bridge.** A mod for *Battlestar Galactica: Scattered Hopes* that turns newly created crew members into characters you made: portrait, facial expressions, miniature, name and callsign.
+**Decide who's a survivor.** A mod for *Battlestar Galactica: Scattered Hopes* that turns newly created crew members into characters you made: portrait, facial expressions, miniature, name and callsign.
 
 No code needed. A character is a folder with a picture and a small text file.
 
@@ -16,17 +16,17 @@ No code needed. A character is a folder with a picture and a small text file.
 
 ## ✨ Features
 
-- 🎖️ Choose your own **XO**, **CAG** and **chief technician**
-- 🧑‍🚀 Fill a **recruit pool** for everyone who joins later
-- 😠 Four **expressions**: neutral, anger, smile, worried
-- 👕 Optional **outfits** for each of the nine occupations
-- 📛 Own **names and callsigns**
-- 💾 Saves still load if you remove the mod
+- Choose your own **XO**, **CAG** and **chief technician**
+- Fill a **recruit pool** for everyone who joins later
+- Four **expressions**: neutral, anger, smile, worried
+- Optional **outfits** for each of the nine occupations
+- Own **names and callsigns**
+- Saves still load if you remove the mod
 
 ## 📋 Requirements
 
-| | |
-|---|---|
+|  |  |
+| --- | --- |
 | Game | *Battlestar Galactica: Scattered Hopes* on Windows, tested with **1.1.3** |
 | Mod loader | [BepInEx 5](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.5) **x64**, tested with **5.4.23.5** |
 
@@ -53,7 +53,7 @@ New to modding? Follow the detailed [installation guide](docs/installation.md), 
 ## 📚 Documentation
 
 | Guide | What is in it |
-|---|---|
+| --- | --- |
 | [Installation](docs/installation.md) | BepInEx and mod, check, update, uninstall, build from source |
 | [Your first character](docs/first-character.md) | Step by step from empty folder to new run |
 | [Main roles and recruits](docs/roles-and-recruits.md) | Who gets which position |
@@ -68,12 +68,12 @@ New to modding? Follow the detailed [installation guide](docs/installation.md), 
 The `roles` field sorts every character into one of two **strictly separate** groups:
 
 | Group | `roles` | Used for |
-|---|---|---|
+| --- | --- | --- |
 | Main role | `XO`, `CAG`, `ChiefTech` | that position at the start of a run |
 | Recruit pool | empty | everyone who joins later |
 
 | Main role | Position | Occupation |
-|---|---|---|
+| --- | --- | --- |
 | `XO` | Executive officer | Officer |
 | `CAG` | Commander of the fighter squadrons | Pilot |
 | `ChiefTech` | Chief technician | Engineer |
