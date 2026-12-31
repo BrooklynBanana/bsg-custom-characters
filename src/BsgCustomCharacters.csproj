@@ -44,8 +44,11 @@
     <Message Importance="high" Text="Deployed $(AssemblyName) to the game." />
   </Target>
 
-  <!-- dotnet build src -c Release -t:PackRelease writes release\BsgCustomCharacters-<version>.zip, to be extracted into the game folder. -->
+  <!-- dotnet build src -c Release -t:PackRelease writes two ZIPs to the release folder, with and without the example characters. Both are extracted into the game folder. -->
   <Target Name="PackRelease" DependsOnTargets="Build">
+    <ItemGroup>
+      <ExampleFile Include="..\examples\characters\**\*" />
+    </ItemGroup>
     <PropertyGroup>
       <ReleaseFolder>$(MSBuildProjectDirectory)\..\release</ReleaseFolder>
       <StagingFolder>$(MSBuildProjectDirectory)\obj\release</StagingFolder>
@@ -56,5 +59,7 @@
     <Copy SourceFiles="..\LICENSE" DestinationFiles="$(StagedMod)\LICENSE.txt" />
     <MakeDir Directories="$(ReleaseFolder)" />
     <ZipDirectory SourceDirectory="$(StagingFolder)" DestinationFile="$(ReleaseFolder)\$(AssemblyName)-$(Version).zip" Overwrite="true" />
+    <Copy SourceFiles="@(ExampleFile)" DestinationFolder="$(StagedMod)\characters\%(RecursiveDir)" />
+    <ZipDirectory SourceDirectory="$(StagingFolder)" DestinationFile="$(ReleaseFolder)\$(AssemblyName)-$(Version)-with-examples.zip" Overwrite="true" />
   </Target>
 </Project>
