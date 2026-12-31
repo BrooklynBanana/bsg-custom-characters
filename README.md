@@ -1,8 +1,10 @@
 # BSG Custom Characters
 
-![Game version](https://img.shields.io/badge/game-1.1.3-1f6feb)
-![BepInEx](https://img.shields.io/badge/BepInEx-5_x64-orange)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+<p align="center">
+  <img src="https://img.shields.io/badge/game-1.1.3-1f6feb" alt="Game version 1.1.3">
+  <img src="https://img.shields.io/badge/BepInEx-5_x64-orange" alt="BepInEx 5 x64">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License: MIT"></a>
+</p>
 
 **Decide who's a survivor.** A mod for *Battlestar Galactica: Scattered Hopes* that turns newly created crew members into characters you made: portrait, facial expressions, miniature, name and callsign.
 
