@@ -33,7 +33,7 @@ No code needed. A character is a folder with a picture and a small text file.
 ## 🚀 Quick start
 
 1. **Install BepInEx:** extract `BepInEx_win_x64_5.4.23.5.zip` into the game folder, start the game once, quit.
-2. **Install the mod:** put `BsgCustomCharacters.dll` into `BepInEx\plugins\BsgCustomCharacters\`, start the game once, quit.
+2. **Install the mod:** extract `BsgCustomCharacters-<version>.zip` into the game folder too, start the game once, quit.
 3. **Add a character:** create `characters\kira-vance\` next to the DLL with a `neutral.png` and this `character.json`:
 
    ```json
@@ -89,7 +89,8 @@ If no character fits, you get the game's own crew member.
 > [!IMPORTANT]
 > Restart the game after every change to your characters. Crew you already have is not replaced.
 
-- Portraits are still images. The pixel figures in the rooms stay original.
+- Portraits are still images. Unlike the original crew, custom characters have no idle animation, do not blink and do not pick up the colored lighting of a scene. Their facial expressions still change if you provide them.
+- The pixel figures in the rooms stay original.
 - Story characters are not replaced. Abilities, story and balance are untouched.
 - Problems with a character are listed in `BepInEx\LogOutput.log`.
 
@@ -106,3 +107,7 @@ This also copies the DLL into the game. Details: [Build from source](docs/instal
 ## 📄 License
 
 The code is licensed under the [MIT License](LICENSE). The repository contains no files of the game.
+
+## 🤖 AI Disclosure
+
+Code was written with the help of Claude Code. Documentation was drafted by Claude Code and finished by a human. Character images provided as examples were created with ChatGPT.

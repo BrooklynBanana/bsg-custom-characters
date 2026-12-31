@@ -19,8 +19,8 @@ These three positions are filled at the start of every run.
 
 | `roles` value | Position | Occupation | Images needed ([why](outfits.md#main-roles-and-outfits)) |
 |---|---|---|---|
-| `XO` | Executive officer, second in command | Officer | plain images or an `Officer` folder |
-| `CAG` | Commander of the fighter squadrons | Pilot | plain images or a `Pilot` folder |
+| `XO` | Executive Officer, second in command | Officer | plain images or an `Officer` folder |
+| `CAG` | Commander Air Group | Pilot | plain images or a `Pilot` folder |
 | `ChiefTech` | Chief technician | Engineer | plain images or an `Engineer` folder |
 
 How a main role is filled:

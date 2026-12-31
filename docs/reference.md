@@ -69,7 +69,7 @@ The smallest valid file:
 | `callsign` | text | | none | Replaces any nickname the game gives. Empty: the game's nickname behavior stays. |
 | `roles` | list | | `[]` | Main roles this character is for. Empty: [recruit pool](roles-and-recruits.md#recruit-pool). |
 | `occupations` | list | | `[]` | Narrows the possible occupations. Empty: everything the images allow. Usually not needed. |
-| `skinTone` | text | | game decides | Affects only the small pixel figure and the portrait shown without the mod. Your images are never recolored. |
+| `skinTone` | text | | game decides | Affects only the small pixel figure and the portrait shown without the mod. Your images are never recolored. See [allowed values](#skintone). |
 | `enabled` | `true` / `false` | | `true` | `false`: not picked anymore, still shown in existing saves. |
 
 Unknown fields are ignored without a message, so check the spelling.
@@ -99,7 +99,17 @@ The same nine words name the [outfit folders](outfits.md). `occupations` can onl
 
 ### `skinTone`
 
-`Light`, `Fair`, `Medium`, `Olive`, `Tan`, `Brown`, `DarkBrown`, `Black`
+From light to dark: `Fair`, `Medium`, `Tan`, `Brown`, `Black`
+
+Optional, but recommended: pick the value closest to your images. It decides which original figure the game puts behind your character, which you see
+
+- as the small pixel figure in the rooms, and
+- as the portrait, if the mod is removed.
+
+Without `skinTone` the game picks one, which may not match your images. The value is applied when a character joins. Crew you already have does not change.
+
+> [!CAUTION]
+> The game also knows the names `Light`, `Olive` and `DarkBrown`, but has no figures for them. The mod ignores them with a warning in the log. Any other word is an error, and the character is skipped.
 
 ## Image files
 

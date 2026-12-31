@@ -51,6 +51,9 @@ Other messages:
 
 | Message contains | Meaning |
 |---|---|
+| `unknown role` | Only `XO`, `CAG` and `ChiefTech` exist. |
+| `will never be cast as` | The images or `occupations` do not cover the occupation this main role needs. |
+| `the game has no figures for skinTone` | The value is ignored and the game picks one. Use `Fair`, `Medium`, `Tan`, `Brown` or `Black`. |
 | `is not an occupation and is ignored` | A subfolder is misnamed. Use one of the [nine occupations](outfits.md#the-nine-occupations). |
 | `has no neutral.png and is ignored` | This outfit folder needs a `neutral.png`. |
 | `is not a readable PNG` | The file is damaged or not really a PNG. Export it again as PNG. |
@@ -81,14 +84,14 @@ Go through this list:
 
 | Problem | Cause and fix |
 |---|---|
-| Solid box around the figure | The background is not transparent. [Remove it](creating-images.md#cutting-out-and-aligning). |
+| Solid box around the figure | The background is not transparent. See [format](creating-images.md#format). |
 | Figure floats above the bottom | Empty space below it. Crop the image so the figure touches the bottom edge. |
 | Figure is too small | Large empty margins. Crop them. |
-| Figure jumps when the face changes | Expressions are not aligned. [Check alignment](creating-images.md#cutting-out-and-aligning). |
+| Figure jumps when the face changes | Expressions are not aligned. See [expressions](creating-images.md#expressions). |
 | Expression never changes | The file is missing or misnamed, so `neutral.png` is used. |
 | Miniature shows the wrong part | Something sits above the head or the background is opaque. Add a [`miniature.png`](creating-images.md#miniature). |
 | Text on clothing is backwards | The game mirrors the speaker on the right. Avoid text. |
-| Pixel figure in the rooms looks like someone else | Expected. Those stay original. |
+| Pixel figure in the rooms looks like someone else | Expected. Those stay original. Set [`skinTone`](reference.md#skintone) to get a closer match. |
 | Old name still shown after editing | Expected. Names apply to newly picked crew only, see [effect on saves](reference.md#what-changes-affect-existing-saves). |
 
 ## After a game update

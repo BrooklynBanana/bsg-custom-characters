@@ -46,6 +46,7 @@ This small text file tells the mod who the character is.
   "lastName": "Vance",
   "callsign": "Pixel",
   "pronoun": "She",
+  "skinTone": "Fair",
   "roles": ["CAG"]
 }
 ```
@@ -60,6 +61,7 @@ This small text file tells the mod who the character is.
 | `firstName`, `lastName` | The name shown in game. Both required. |
 | `callsign` | Optional nickname. |
 | `pronoun` | `He` or `She`. Required. |
+| `skinTone` | Optional: `Fair`, `Medium`, `Tan`, `Brown` or `Black`. Pick the closest to your image, for the small pixel figure in the rooms. |
 | `roles` | Which main role this character takes. `CAG` is the squadron commander. Leave it out to make a recruit instead. |
 
 Mind the punctuation: quotes around texts, a comma between lines, square brackets around the role.

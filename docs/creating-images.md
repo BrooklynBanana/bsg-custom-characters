@@ -2,7 +2,7 @@
 
 [← Back to the README](../README.md)
 
-**Contents:** [Files](#which-images-you-need) · [Format](#format) · [Composition](#composition) · [Style](#matching-the-games-style) · [Poses](#poses) · [Expressions](#expressions) · [Miniature](#miniature) · [AI generators](#using-an-ai-image-generator) · [Editing](#cutting-out-and-aligning) · [Checklist](#checklist)
+**Contents:** [Files](#which-images-you-need) · [Format](#format) · [Composition](#composition) · [Style](#matching-the-games-style) · [Poses](#poses) · [Expressions](#expressions) · [Miniature](#miniature) · [AI generators](#using-an-ai-image-generator) ·  [Checklist](#checklist)
 
 ## Which images you need
 
@@ -66,7 +66,7 @@ To sit well next to the original art, aim for:
 - a thin bright rim light along one side,
 - dark, desaturated colors.
 
-A photo or a glossy anime style works technically, but looks out of place.
+You can also go nuts with a glossy anime style  or photorealism, but it may look out of place. The examples includesome different styles.
 
 ## Poses
 
@@ -138,6 +138,8 @@ small margin above the head. Transparent background, no scenery, no shadow,
 no text, no logos, no frame. Portrait format 2:3.
 ```
 
+Depending on your prompting skills you can also provide reference images for example if you want to create a character that looks similar to a real person or a fictional character.
+
 ### Expression edits
 
 Attach your neutral image and use:
@@ -178,6 +180,8 @@ Some ideas. These are suggestions, not the game's uniform designs:
 | `Spy` | unremarkable dark jacket with a turned-up collar |
 | *(plain images)* | cargo trousers and a tank top |
 
+Feel free to look for screencaps of the shows outfits and provide them as reference with your prompts for immersion.
+
 ### Miniature prompt
 
 ```text
@@ -187,26 +191,6 @@ painting style, looking at the viewer, transparent background, no text.
 
 > [!NOTE]
 > Only use images you are allowed to use. Do not put art from the game or other people's art into packs you share, and think twice before using the likeness of a real person.
-
-## Cutting out and aligning
-
-Free tools: [Photopea](https://www.photopea.com/) in the browser or [GIMP](https://www.gimp.org/) on your PC.
-
-**Remove a background**
-
-1. Open the image.
-2. Select the background with the magic wand (GIMP: fuzzy select).
-3. In GIMP first choose **Layer → Transparency → Add Alpha Channel**.
-4. Press <kbd>Delete</kbd>. Also clear the gaps between arms and body.
-5. Zoom in around the hair and clean up leftover bright edges.
-6. Export as **PNG**.
-
-**Check alignment**
-
-1. Open `neutral.png` and add another expression as a second layer.
-2. Set the upper layer to 50 % opacity.
-3. Shoulders and head outline should sit exactly on top of each other. If not, move or scale the upper layer.
-4. Export that layer at the **same canvas size** as `neutral.png`.
 
 ## Checklist
 

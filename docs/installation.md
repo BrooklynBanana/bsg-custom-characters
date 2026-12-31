@@ -89,17 +89,14 @@ The official instructions are in the [BepInEx installation guide](https://docs.b
 > [!NOTE]
 > **[PLACEHOLDER: download link]** There is no public download yet. Until then, [build the mod from source](#build-from-source), which also copies it to the right place.
 
-With a ready-made `BsgCustomCharacters.dll`:
-
-1. Open `BepInEx\plugins` in your game folder. If `plugins` does not exist, create it.
-2. Create a folder in it called `BsgCustomCharacters`.
-3. Copy `BsgCustomCharacters.dll` into that folder.
+Extract the contents of `BsgCustomCharacters-<version>.zip` into the game folder, just like BepInEx. If Windows asks, merge the `BepInEx` folders. The result:
 
 ```
 BepInEx/
 └── plugins/
     └── BsgCustomCharacters/
-        └── BsgCustomCharacters.dll
+        ├── BsgCustomCharacters.dll
+        └── LICENSE.txt
 ```
 
 The mod creates a `characters` folder **next to the DLL** the first time it runs. That is where your characters go.
@@ -132,7 +129,7 @@ The mod has only been tested on Windows. BepInEx itself needs one extra setting 
 
 ## Updating
 
-**The mod:** close the game and replace `BsgCustomCharacters.dll` with the new one. Leave the `characters` folder where it is.
+**The mod:** close the game, extract the new ZIP into the game folder and replace the existing files. Your `characters` folder stays as it is.
 
 **The game:** after a game update, BepInEx stays installed, but the mod may stop working. Check `LogOutput.log` for errors. You can always [remove the mod](#uninstalling) without losing your saves.
 
@@ -174,5 +171,7 @@ dotnet build src -c Release
 ```
 
 The build compiles `src\bin\Release\BsgCustomCharacters.dll` and copies it to `BepInEx\plugins\BsgCustomCharacters` in your game folder. Now [check that it works](#4-check-that-it-works).
+
+To also create the ZIP for sharing in the `release` folder, add `-t:PackRelease` to the command.
 
 If the build says `No game with BepInEx found`, the game path is wrong or BepInEx is not installed there.

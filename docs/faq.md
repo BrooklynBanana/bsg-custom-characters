@@ -36,7 +36,7 @@ No. They stay original. Your `skinTone` and the occupation influence how they lo
 
 ### Are the portraits animated?
 
-No. They are still images with up to four faces per outfit.
+No. They are still images with up to four faces per outfit. The original crew has an idle animation, blinks and picks up the colored lighting of a scene, custom characters do not.
 
 ### Can a character come back after dying or leaving?
 
@@ -48,11 +48,11 @@ Yes. Zip the character folder. The other person extracts it into their `characte
 
 ### Does it work on Linux or Steam Deck?
 
-It has not been tested there. See [Linux and Steam Deck](installation.md#linux-and-steam-deck).
+Probably, but it has not been tested there. See [Linux and Steam Deck](installation.md#linux-and-steam-deck).
 
 ### Does it work with a mod manager?
 
-Not tested. Use the [manual installation](installation.md).
+Not tested, haven't found any that support the game since it's a bit niche. Use the [manual installation](installation.md).
 
 ### Is this an official mod?
 
