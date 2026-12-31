@@ -100,6 +100,6 @@ The mod hooks into the game's internals, so an update can break it. If you see e
 
 ## Reporting a problem
 
-**[PLACEHOLDER: link to the issue tracker]**
+Open an [issue on GitHub](https://github.com/BrooklynBanana/bsg-custom-characters/issues).
 
 Include the game version, the BepInEx version, `BepInEx\LogOutput.log` and the `character.json` concerned. Note that the log contains folder paths from your PC: remove anything you do not want to share.

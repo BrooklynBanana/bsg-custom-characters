@@ -101,7 +101,7 @@ Your CAG now has Kira's face and name. The log also confirms it:
 [Info   :BSG Custom Characters] Cast 'kira-vance' as ... (Pilot).
 ```
 
-> 📸 **[SCREENSHOT PLACEHOLDER: a custom CAG in the crew view]**
+![A custom CAG in the crew view](images/custom-cag.jpg)
 
 🎉 That's your first character.
 

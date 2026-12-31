@@ -86,20 +86,29 @@ The official instructions are in the [BepInEx installation guide](https://docs.b
 
 ## 3. Install the mod
 
-> [!NOTE]
-> **[PLACEHOLDER: download link]** There is no public download yet. Until then, [build the mod from source](#build-from-source), which also copies it to the right place.
+Go to the [latest release](https://github.com/BrooklynBanana/bsg-custom-characters/releases/latest) and pick one of the two downloads under **Assets**:
 
-Extract the contents of `BsgCustomCharacters-<version>.zip` into the game folder, just like BepInEx. If Windows asks, merge the `BepInEx` folders. The result:
+| File | Contents | Size |
+|---|---|---|
+| `BsgCustomCharacters-<version>.zip` | only the mod | under 1 MB |
+| `BsgCustomCharacters-<version>-with-examples.zip` | the mod and four [example characters](../README.md#-example-characters) | around 25 MB |
+
+Extract its contents into the game folder, just like BepInEx. If Windows asks, merge the `BepInEx` folders. The result:
 
 ```
 BepInEx/
 └── plugins/
     └── BsgCustomCharacters/
         ├── BsgCustomCharacters.dll
-        └── LICENSE.txt
+        ├── LICENSE.txt
+        └── characters/              (only with examples)
+            ├── donald-mcronald/
+            ├── haru-aizawa/
+            ├── seraphina-rockford/
+            └── tavius-washington/
 ```
 
-The mod creates a `characters` folder **next to the DLL** the first time it runs. That is where your characters go.
+The `characters` folder is where your own characters go. Without the examples, the mod creates it the first time it runs. If you built the mod yourself, you can copy the examples from `examples\characters`.
 
 ## 4. Check that it works
 
@@ -111,10 +120,10 @@ You should see lines like these:
 
 ```
 [Info   :   BepInEx] Loading [BSG Custom Characters 0.1.0]
-[Info   :BSG Custom Characters] 0 custom characters loaded from ...\BepInEx\plugins\BsgCustomCharacters\characters
+[Info   :BSG Custom Characters] 4 custom characters loaded from ...\BepInEx\plugins\BsgCustomCharacters\characters
 ```
 
-`0 custom characters` is correct at this point: you have not added any.
+The `4` are the examples. If you chose the download without them, it says `0`, which is correct too.
 
 ✅ **Done.** Continue with [your first character](first-character.md).
 
@@ -129,7 +138,7 @@ The mod has only been tested on Windows. BepInEx itself needs one extra setting 
 
 ## Updating
 
-**The mod:** close the game, extract the new ZIP into the game folder and replace the existing files. Your `characters` folder stays as it is.
+**The mod:** close the game, extract the new ZIP into the game folder and replace the existing files. Your own characters stay as they are, but the download with examples overwrites changes you made to those.
 
 **The game:** after a game update, BepInEx stays installed, but the mod may stop working. Check `LogOutput.log` for errors. You can always [remove the mod](#uninstalling) without losing your saves.
 
@@ -158,11 +167,11 @@ Your saves still load without the mod:
 
 ## Build from source
 
-This is for you if there is no download yet, or if you want to change the code.
+This is for you if you want to change the code.
 
 1. Install [BepInEx](#2-install-bepinex-5-x64) and start the game once. The build uses files from the game folder.
 2. Install the [.NET SDK](https://dotnet.microsoft.com/download) (the SDK, not only the runtime). Version 10 is what the mod was built with.
-3. Get the source code. **[PLACEHOLDER: repository link]**
+3. Get the source code from the [repository](https://github.com/BrooklynBanana/bsg-custom-characters).
 4. **Only if the game is not in the default Steam folder:** copy `GamePath.props.example` to `GamePath.props` and put your game folder between the `<GamePath>` tags.
 5. Open a terminal in the source folder (the one containing `README.md`) and run:
 
@@ -172,6 +181,6 @@ dotnet build src -c Release
 
 The build compiles `src\bin\Release\BsgCustomCharacters.dll` and copies it to `BepInEx\plugins\BsgCustomCharacters` in your game folder. Now [check that it works](#4-check-that-it-works).
 
-To also create the ZIP for sharing in the `release` folder, add `-t:PackRelease` to the command.
+To also create both ZIPs for sharing in the `release` folder, add `-t:PackRelease` to the command.
 
 If the build says `No game with BepInEx found`, the game path is wrong or BepInEx is not installed there.

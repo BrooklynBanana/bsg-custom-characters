@@ -53,7 +53,7 @@ Other sizes and proportions work. Much larger files mainly cost memory.
 - **No readable text or one-sided details that must not flip.** The game mirrors whoever speaks on the right.
 - One person, no background, no cast shadow, no frame.
 
-> 📸 **[IMAGE PLACEHOLDER: a good portrait next to a bad one (opaque background, floating, cropped elbows)]**
+![One good portrait and three bad ones: opaque background, too small and floating, elbows cut off](images/good-and-bad.jpg)
 
 ## Matching the game's style
 
@@ -66,7 +66,7 @@ To sit well next to the original art, aim for:
 - a thin bright rim light along one side,
 - dark, desaturated colors.
 
-You can also go nuts with a glossy anime style  or photorealism, but it may look out of place. The examples includesome different styles.
+You can also go nuts with a glossy anime style or photorealism, but it may look out of place. The [example characters](../README.md#-example-characters) include different styles.
 
 ## Poses
 

@@ -10,9 +10,10 @@ No code needed. A character is a folder with a picture and a small text file.
 
 > [!NOTE]
 > Unofficial fan mod, not affiliated with or endorsed by the developers or rights holders.
-> There is no public release yet. **[PLACEHOLDER: download link]**
 
-> 📸 **[SCREENSHOT PLACEHOLDER: custom characters in game]**
+**[⬇️ Download the latest version](https://github.com/BrooklynBanana/bsg-custom-characters/releases/latest)**
+
+![Two custom characters talking to each other in the game](docs/images/dialogue.jpg)
 
 ## ✨ Features
 
@@ -33,7 +34,7 @@ No code needed. A character is a folder with a picture and a small text file.
 ## 🚀 Quick start
 
 1. **Install BepInEx:** extract `BepInEx_win_x64_5.4.23.5.zip` into the game folder, start the game once, quit.
-2. **Install the mod:** extract `BsgCustomCharacters-<version>.zip` into the game folder too, start the game once, quit.
+2. **Install the mod:** extract `BsgCustomCharacters-<version>.zip`, or the version `-with-examples`, into the game folder too, start the game once, quit.
 3. **Add a character:** create `characters\kira-vance\` next to the DLL with a `neutral.png` and this `character.json`:
 
    ```json
@@ -49,6 +50,21 @@ No code needed. A character is a folder with a picture and a small text file.
 4. **Start a new run.** Say hello to your CAG.
 
 New to modding? Follow the detailed [installation guide](docs/installation.md), then [your first character](docs/first-character.md).
+
+## 🎭 Example characters
+
+The download is available with and without four ready-made recruits. With them, they can join your crew right away:
+
+![The four example characters in the crew view](docs/images/examples.jpg)
+
+| Character | Shows |
+| --- | --- |
+| Seraphina "Babygirl" Rockford | an outfit for each of the nine occupations |
+| Tavius "Cannonball" Washington | only three occupations: Enforcer, Officer, Pilot |
+| Haru "Chef" Aizawa | only two occupations: Medic, Scientist |
+| Donald "The Clown" McRonald | one look for every occupation |
+
+Don't want one of them? Set `"enabled": false` in its `character.json`.
 
 ## 📚 Documentation
 
@@ -106,7 +122,9 @@ This also copies the DLL into the game. Details: [Build from source](docs/instal
 
 ## 📄 License
 
-The code is licensed under the [MIT License](LICENSE). The repository contains no files of the game.
+- **Code and documentation:** [MIT License](LICENSE).
+- **Example characters** in `examples/characters`: [CC BY 4.0](examples/characters/LICENSE.txt), use and change them as you like, with credit to BrooklynBanana.
+- **Screenshots** show the game and are not covered by these licenses. Apart from them, the repository contains no files of the game.
 
 ## 🤖 AI Disclosure
 
